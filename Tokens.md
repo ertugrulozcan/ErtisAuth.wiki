@@ -1,3 +1,5 @@
+**Tokens Endpoint &nbsp;&nbsp; *`/tokens`***
+
 | Routes                   | Method     | Headers                                                       | Query String                    | Body                        |
 | ------------------------ | ---------- | ------------------------------------------------------------- | ------------------------------- | --------------------------- |
 | `/tokens/me`             | GET        | Authorization Header                                          | -                               | -                           |
