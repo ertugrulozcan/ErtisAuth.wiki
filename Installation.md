@@ -1,5 +1,3 @@
-## Installation
-
 ### Install & Build on Mac, Linux or Windows
 
 * Install the latest .NET Core 3.1 SDK
