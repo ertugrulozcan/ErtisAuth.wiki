@@ -15,7 +15,7 @@ This guide takes you from an empty machine to a running ErtisAuth instance with 
 git clone https://github.com/ertugrulozcan/ErtisAuth.git
 cd ErtisAuth
 export Database__ConnectionString="mongodb://localhost:27017"
-dotnet run --project ErtisAuth.WebAPI
+dotnet run --project src/ErtisAuth.WebAPI
 ```
 
 In the development environment the API listens on `http://localhost:9716`, and the interactive API reference is at `http://localhost:9716/docs`.
