@@ -109,6 +109,7 @@ Every error response carries an `errorCode` (see [API Conventions](API-Conventio
 | `ReservedUserTypeSlug` | 409 | `base-user` is reserved |
 | `UniqueFieldHasDuplicates` | 409 | Existing users share a value of a field being made unique |
 | `UserTypeCanNotBeDelete` | 400 | The type still has users or derived types |
+| `UserTypeInUse` | 409 | The slug of a type that still has users or derived types can't change |
 
 ## Roles and applications
 

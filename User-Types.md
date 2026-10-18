@@ -308,7 +308,7 @@ PUT /memberships/{membershipId}/user-types/{id}
 The body has the same fields as the create request and **replaces** the type: send all its own `properties`, not only the changed ones.
 
 - Existing users are not rewritten. A new required field without a default value makes later updates of existing users fail until they get a value, so give new required fields a `defaultValue` or fill them in first.
-- The **slug of a type that is in use** (by users or by derived types) can't change: a new slug is ignored, since users refer to their type by slug.
+- The **slug of a type that is in use** (by users or by derived types) can't change, since they refer to the type by its slug: a different slug answers `409 UserTypeInUse`. The name can always change, but a slug that is not sent is derived from the name, so to rename a type in use, send its current `slug` along with the new `name`.
 - An update without any change answers `409 IdenticalDocumentError`.
 
 ### Delete a user type
