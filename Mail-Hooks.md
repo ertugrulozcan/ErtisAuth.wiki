@@ -1,4 +1,4 @@
-# Mail Hooks
+# Mailhooks
 
 A mail hook sends a templated email whenever a given [event](Events) occurs in the membership: a welcome mail on `UserCreated`, a security notice on `UserPasswordChanged`, an alert to administrators on `RoleUpdated`.
 
@@ -127,7 +127,7 @@ All routes are under `/memberships/{membershipId}`.
 | `DELETE` | `/mailhooks/{id}` | Delete a mail hook | `mailhooks.delete.{id}` |
 | `DELETE` | `/mailhooks` | Delete several mail hooks | `mailhooks.delete` |
 
-**Create** answers `201 Created`; `400 ModelValidationError` when the name, the mail provider, the status (`active` / `passive`) or the event type is missing or invalid, and `409 MailHookAlreadyExists` when the slug is taken. **Update** replaces the mail hook; an update without any change answers `409 IdenticalDocumentError`. **Delete** answers `204 No Content`.
+**Create** answers `201 Created`; `400 ModelValidationError` when the name, the mail provider, the status (`active` / `passive`) or the event type is missing or invalid, and `409 MailhookAlreadyExists` when the slug is taken. **Update** replaces the mail hook; an update without any change answers `409 IdenticalDocumentError`. **Delete** answers `204 No Content`.
 
 ## Events
 

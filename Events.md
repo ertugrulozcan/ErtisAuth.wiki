@@ -4,7 +4,7 @@ ErtisAuth records an **event** for most of what happens in a membership: sign-in
 
 - an **audit log** you can read and query through the API,
 - the trigger of [webhooks](Webhooks),
-- the trigger of [mail hooks](Mail-Hooks).
+- the trigger of [mail hooks](Mailhooks).
 
 ## The event object
 

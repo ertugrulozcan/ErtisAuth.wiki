@@ -218,5 +218,5 @@ curl 'http://localhost:9716/memberships/<membership_id>/users' \
 
 - Design your user model with [User Types](User-Types).
 - Create roles for your users in [Roles](Roles) and learn the [permission model](Authorization).
-- Configure activation and password reset mails with [Mail Hooks](Mail-Hooks) and [Account Recovery](Account-Recovery).
+- Configure activation and password reset mails with [Mailhooks](Mailhooks) and [Account Recovery](Account-Recovery).
 - Protect your own services with the [.NET SDK](SDK).

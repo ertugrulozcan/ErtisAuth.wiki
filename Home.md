@@ -27,7 +27,7 @@ This wiki is the complete guide to ErtisAuth: how it works, how to run it, and e
 - [Account Recovery and Activation](Account-Recovery): activation mails, password reset and one-time passwords.
 - [Device Code Flow](Device-Code-Flow): sign in on devices without a keyboard.
 - [External Identity Providers](External-Providers): Google, Apple, Facebook and Microsoft sign-in.
-- [Events](Events), [Webhooks](Webhooks) and [Mail Hooks](Mail-Hooks): react to what happens in a membership.
+- [Events](Events), [Webhooks](Webhooks) and [Mailhooks](Mailhooks): react to what happens in a membership.
 - [.NET SDK](SDK): the client SDK and the ASP.NET Core integration.
 - [Operations](Operations): health checks, metrics, logging, indexes and a production checklist.
 
@@ -47,7 +47,7 @@ This wiki is the complete guide to ErtisAuth: how it works, how to run it, and e
 | Code policies, token codes | [Device Code Flow](Device-Code-Flow) |
 | Events | [Events](Events) |
 | Webhooks | [Webhooks](Webhooks) |
-| Mail hooks | [Mail Hooks](Mail-Hooks) |
+| Mail hooks | [Mailhooks](Mailhooks) |
 | Error codes | [Error Codes](Error-Codes) |
 
 ## License

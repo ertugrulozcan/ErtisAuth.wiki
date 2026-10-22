@@ -46,11 +46,12 @@ When a membership's `user_activation` is `active`, new users are created **inact
 ### Setup
 
 1. Add a mail provider to the membership (`mail_providers`, see [Memberships](Memberships#mail-providers)).
-2. Create a [mail hook](Mail-Hooks) named exactly **`User Activation`**, for the event **`UserCreated`**, with status `active`. Use `{{activationLink}}` in its template:
+2. Create a [mail hook](Mailhooks) slug exactly **`user-activation`**, for the event **`UserCreated`**, with status `active`. Use `{{activationLink}}` in its template:
 
    ```json
    {
    	"name": "User Activation",
+	"slug": "user-activation",
    	"event": "UserCreated",
    	"status": "active",
    	"mailProvider": "company-smtp",
@@ -66,7 +67,7 @@ When a membership's `user_activation` is `active`, new users are created **inact
    The template receives `user` (the new user) and `activationLink`.
 3. Set `user_activation` to `active` on the membership.
 
-Without a mail provider or the activation mail hook, creating users fails with `501 NotDefinedAnyMailProvider` or `501 ActivationMailHookWasNotDefined`, before anything is created.
+Without a mail provider or the activation mail hook, creating users fails with `501 NotDefinedAnyMailProvider` or `501 ActivationMailhookWasNotDefined`, before anything is created.
 
 ### Flow
 
@@ -118,7 +119,7 @@ Permission: `users.create`. **Response `200 OK`**:
 | `400 HostRequired`, `400 EmailAddressRequired` | A required value is missing |
 | `400 UserAlreadyActive` | Nothing to activate |
 | `404 UserNotFound` | No user with this email address |
-| `501 NotDefinedAnyMailProvider`, `501 ActivationMailHookWasNotDefined` | Mails can't be sent |
+| `501 NotDefinedAnyMailProvider`, `501 ActivationMailhookWasNotDefined` | Mails can't be sent |
 
 ### Activating without a mail
 
@@ -131,11 +132,12 @@ An administrator can activate a user directly with [`GET /users/{id}/activate`](
 ### Setup
 
 1. Add a mail provider to the membership.
-2. Create a [mail hook](Mail-Hooks) named exactly **`Reset Password`**, for the event **`UserPasswordReset`**, with status `active`. Use `{{resetPasswordLink}}` in its template:
+2. Create a [mail hook](Mailhooks) slug exactly **`reset-password`**, for the event **`UserPasswordReset`**, with status `active`. Use `{{resetPasswordLink}}` in its template:
 
    ```json
    {
    	"name": "Reset Password",
+	"slug": "reset-password",
    	"event": "UserPasswordReset",
    	"status": "active",
    	"mailProvider": "company-smtp",
@@ -179,7 +181,7 @@ The mail is queued and a `UserPasswordReset` event is recorded.
 | `400 HostRequired`, `400 EmailAddressRequired` | A required value is missing |
 | `401 UserInactive` | The account is inactive or frozen: it can't be recovered this way |
 | `404 UserNotFound` | No user with this email address |
-| `501 NotDefinedAnyMailProvider`, `501 ResetPasswordMailHookWasNotDefined` | Mails can't be sent |
+| `501 NotDefinedAnyMailProvider`, `501 ResetPasswordMailhookWasNotDefined` | Mails can't be sent |
 
 > **Note:** an unknown email address answers `404`. To avoid revealing which addresses have accounts, show the same message to the person in both cases ("If an account exists, we sent you an email").
 
@@ -309,7 +311,7 @@ Content-Type: application/json
 }
 ```
 
-No token is needed. `X-Host` must equal the membership's `otp_settings.host`. Codes are compared case-insensitively.
+No token is needed. `X-Host` must equal the membership's `otp_settings.host`. Codes are compared case-insensitively. The user is looked up by their **current** username or email address, like at sign-in (case and surrounding white space are ignored): a code generated before a rename is verified with the new name, not the former one.
 
 **Response `200 OK`**: a reset token, generated now. Its lifetime (`expires_in`) starts at this moment.
 

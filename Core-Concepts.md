@@ -13,7 +13,7 @@ Installation
     ├── Code Policies ──── format of device sign-in codes
     ├── Events ─────────── the log of what happened
     ├── Webhooks ───────── HTTP calls triggered by events
-    └── Mail Hooks ─────── emails triggered by events
+    └── Mailhooks ───────- emails triggered by events
 ```
 
 ## Membership
@@ -89,7 +89,7 @@ Most operations record an **event**: a user was created, a token was generated, 
 - **webhooks**, which send an HTTP request to a URL of your choice,
 - **mail hooks**, which send a templated email.
 
-See [Events](Events), [Webhooks](Webhooks) and [Mail Hooks](Mail-Hooks).
+See [Events](Events), [Webhooks](Webhooks) and [Mailhooks](Mailhooks).
 
 ## Identifiers and slugs
 

@@ -34,8 +34,8 @@ The standard fields come from the built-in `base-user` type; every other field (
 
 | Field | Description |
 |---|---|
-| `username` | Required, unique in the membership. Can be used to sign in. |
-| `email_address` | Required, a valid email address, unique in the membership. Can be used to sign in. |
+| `username` | Required, unique in the membership. Can be used to sign in, so it can't be the email address of another user. |
+| `email_address` | Required, a valid email address, unique in the membership. Can be used to sign in, so it can't be the username of another user. |
 | `firstname` | Required. |
 | `lastname` | Optional. |
 | `role` | Required. The slug of an existing role. |
@@ -131,8 +131,8 @@ curl -X POST https://auth.example.com/memberships/<membership_id>/users \
 - The body is validated against the schema of `user_type`, including its inherited fields. Unknown fields are rejected unless the user type allows additional properties.
 - `password` is required and must be at least 6 characters long. It is hashed with the membership's algorithm and never stored in plain text.
 - `is_active`, `source_provider` and `connected_accounts` in the body are ignored: when the membership requires [activation](Account-Recovery#account-activation), the user is created inactive and the activation mail is sent to the link host in `X-Host`; otherwise the user is active immediately.
-- `user_type` is required in practice: without it the built-in `base-user` type would be used, which is abstract (`400 InheritedTypeIsAbstract`).
-- `email_address` is stored in lower case.
+- `user_type` is required (`400 UserTypeRequired`). The built-in `base-user` type is abstract, so no user can have it (`400 InheritedTypeIsAbstract`).
+- `username` and `email_address` are stored trimmed and in lower case (Unicode NFC), so `Ada` and `ada` are the same username.
 
 **Response `201 Created`**: the user.
 
@@ -153,15 +153,18 @@ A duplicate username, email address or other [unique field](User-Types#unique-fi
 }
 ```
 
+A username that is the email address of another user, or an email address that is the username of another user, is reported the same way, with the message `The 'username' field can not be the email_address of another user.` (or `The 'email_address' field can not be the username of another user.`). A user's own username may be its own email address.
+
 | Error | When |
 |---|---|
 | `400 PasswordRequired`, `400 PasswordMinLengthRuleError` | Missing or too short password |
 | `400 RoleRequired` | `role` is missing |
+| `400 UserTypeRequired` | `user_type` is missing |
 | `400 FieldValidationException`, `400 ValidationException` | A field does not match the user type schema |
-| `400 ValidationException` | The username, the email address or another unique field is already used by another user (see below) |
+| `400 ValidationException` | The username, the email address or another unique field is already used by another user, or the username is the email address of another user (or the other way round) (see below) |
 | `404 RoleNotFound`, `404 UserTypeNotFound` | Unknown role or user type |
 | `409 UbacsConflicted` | The same entry is in `permissions` and `forbidden` |
-| `501 NotDefinedAnyMailProvider`, `501 ActivationMailHookWasNotDefined` | Activation is required but no mail can be sent |
+| `501 NotDefinedAnyMailProvider`, `501 ActivationMailhookWasNotDefined` | Activation is required but no mail can be sent |
 
 ### Update a user
 

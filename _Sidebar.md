@@ -24,5 +24,5 @@
 - [Sessions](Sessions)
 - [Events](Events)
 - [Webhooks](Webhooks)
-- [Mail Hooks](Mail-Hooks)
+- [Mailhooks](Mailhooks)
 - [Error Codes](Error-Codes)

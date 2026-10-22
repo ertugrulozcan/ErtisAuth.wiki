@@ -87,7 +87,7 @@ Every error response carries an `errorCode` (see [API Conventions](API-Conventio
 | `RoleRequired` | 400 | |
 | `UserAlreadyActive` | 400 | |
 | `UserAlreadyInactive` | 400 | |
-| `UserTypeRequired` | 400 | |
+| `UserTypeRequired` | 400 | `user_type` is missing when a user is created |
 | `UserTypeImmutable` | 400 | A user's type can't be changed |
 | `HostRequired` | 400 | `X-Host` is missing |
 | `ResetTokenRequired` | 400 | |
@@ -174,10 +174,10 @@ Every error response carries an `errorCode` (see [API Conventions](API-Conventio
 |---|---|---|
 | `WebhookNotFound` | 404 | |
 | `WebhookAlreadyExists` | 409 | The slug is taken |
-| `MailHookNotFound` | 404 | |
-| `MailHookAlreadyExists` | 409 | The slug is taken |
+| `MailhookNotFound` | 404 | |
+| `MailhookAlreadyExists` | 409 | The slug is taken |
 | `NotDefinedAnyMailProvider` | 501 | The membership has no mail provider |
-| `ActivationMailHookWasNotDefined` | 501 | No active `User Activation` mail hook |
-| `ResetPasswordMailHookWasNotDefined` | 501 | No active `Reset Password` mail hook |
+| `ActivationMailhookWasNotDefined` | 501 | No active `User Activation` mail hook |
+| `ResetPasswordMailhookWasNotDefined` | 501 | No active `Reset Password` mail hook |
 | `EventNotFound` | 404 | |
 | `ActiveTokenNotFound` | 404 | |

@@ -80,7 +80,7 @@ POST /generate-token
 }
 ```
 
-`username` accepts either the username or the email address.
+`username` accepts either the username or the email address. Case and surrounding white space are ignored.
 
 **Response `201 Created`**
 

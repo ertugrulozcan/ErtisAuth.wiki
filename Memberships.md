@@ -62,7 +62,7 @@ The first membership is created by the [setup](Getting-Started#3-set-up-the-inst
 | `user_activation` | no | `active`: new users must activate their account from an email before they can sign in. `passive` (default): new users are active immediately. |
 | `code_policy` | no | Slug of the [code policy](Device-Code-Flow#code-policies) used by the device code flow. |
 | `otp_settings` | no | [One-time password](Account-Recovery#one-time-passwords) settings. `host` is required when it is set; `policy.max_attempts` must be at least 1 (5 by default). |
-| `mail_providers` | no | The mail providers used by [mail hooks](Mail-Hooks), see below. |
+| `mail_providers` | no | The mail providers used by [mail hooks](Mailhooks), see below. |
 
 > **Warning:** the `secret_key` signs every token of the membership. Anyone who knows it can forge tokens for any user. Changing it invalidates all tokens issued so far, so every user has to sign in again.
 
@@ -81,13 +81,13 @@ The values are also accepted with underscores (`SHA2_512`).
 
 ### Mail providers
 
-`mail_providers` is a list of the email services the membership can send through. A [mail hook](Mail-Hooks) refers to one by its `slug`.
+`mail_providers` is a list of the email services the membership can send through. A [mail hook](Mailhooks) refers to one by its `slug`.
 
 | `type` | Fields | Delivery |
 |---|---|---|
 | `SmtpServer` | `name`, `slug`, `host`, `port`, `tls_enabled`, `username`, `password` | ErtisAuth renders the HTML and sends it over SMTP |
 | `SendGrid` | `name`, `slug`, `apiKey` | ErtisAuth renders the HTML and sends it with the SendGrid API |
-| `MailChimp` | `name`, `slug`, `apiKey` | A template stored in Mailchimp Transactional (Mandrill) is sent; see [Mail Hooks](Mail-Hooks#mailchimp-templates) |
+| `MailChimp` | `name`, `slug`, `apiKey` | A template stored in Mailchimp Transactional (Mandrill) is sent; see [Mailhooks](Mailhooks#mailchimp-templates) |
 
 ```json
 "mail_providers": [

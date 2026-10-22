@@ -358,7 +358,7 @@ It takes the [same settings](#configuration). Then inject the services you need:
 | `IUserService` | `GetAsync`, `QueryAsync`, `CreateAsync`, `UpdateAsync`, `DeleteAsync`, `BulkDeleteAsync`, `GetActiveTokensAsync`, `GetRevokedTokensAsync` |
 | `IPasswordService` | `ChangePasswordAsync`, `ResetPasswordAsync`, `SetPasswordAsync` |
 | `IRoleService` | CRUD, `CheckPermissionAsync`, `CheckPermissionByRoleAsync` |
-| `IApplicationService`, `IWebhookService`, `IMailHookService` | CRUD |
+| `IApplicationService`, `IWebhookService`, `IMailhookService` | CRUD |
 | `IMembershipService` | `GetMembershipAsync`, `GetMembershipsAsync`, `QueryMembershipsAsync`, `CreateMembershipAsync`, `UpdateMembershipAsync`, `DeleteMembershipAsync` |
 | `IActiveTokensService`, `IRevokedTokensService` | `GetAsync`, `QueryAsync` |
 
