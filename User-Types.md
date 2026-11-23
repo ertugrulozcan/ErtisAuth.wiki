@@ -219,6 +219,8 @@ When a field is marked `isUnique`, ErtisAuth creates a MongoDB unique index for 
 
 When you mark a field as unique and some users already share a value, the user type change is rejected with `409 UniqueFieldHasDuplicates`, which names the duplicate. Clean up the duplicates first.
 
+> **Note:** the unique index is built while the user type is created or updated, and the request answers only when the index is ready. On a large `users` collection this takes time.
+
 A user write with a duplicate value answers `400 ValidationException` with a field error (see [Users](Users#create-a-user)).
 
 Unique fields inside array items are checked by the application, not by an index.
